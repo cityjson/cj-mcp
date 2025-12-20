@@ -4,84 +4,267 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is an MCP (Model Context Protocol) server for CityJSON specifications. CityJSON is a JSON-based encoding for 3D city models, and this server enables AI assistants to query and interact with CityJSON schema specifications, documentation, and validation rules.
+This is an MCP (Model Context Protocol) server that provides AI assistants with structured access to the CityJSON specification. The project converts the CityJSON Bikeshed specification into chapter-separated Markdown files and exposes them through MCP tools for efficient LLM consumption.
 
 ## Architecture
 
-### MCP Server Structure
+### Monorepo Structure
 
-This project implements a Model Context Protocol server that:
+This project uses a **pnpm workspace monorepo** with two main packages:
 
-- Exposes tools for querying CityJSON specifications
-- Provides schema validation capabilities
-- Allows lookups of CityJSON object types, attributes, and geometry types
-- Serves documentation about CityJSON standards
+1. **spec-converter**: Converts Bikeshed (.bs) → HTML → Markdown chapters
+2. **mcp-server**: Serves specification chapters via MCP protocol
 
-### Key Components (To Be Developed)
+### Key Design Principles
 
-- **Server Implementation**: MCP server using the official `@modelcontextprotocol/sdk` package
-- **Specification Database**: CityJSON schema definitions and documentation
-- **Query Tools**: MCP tools for specification lookups and validation
-- **Transport Layer**: stdio or SSE transport for communication with MCP clients
+- **On-Demand Loading**: AI fetches specific chapters instead of entire spec
+- **Two-Stage Conversion**: Bikeshed → HTML (via uvx) → Markdown (via Turndown)
+- **Multi-Transport**: Supports both stdio (local) and HTTP (remote) modes
+- **Chapter-Based**: Specification split into digestible chapters with metadata
+
+## Project Structure
+
+```
+cityjson-spec-mcp/
+├── package.json                # Root workspace config
+├── pnpm-workspace.yaml         # Workspace definition
+├── biome.json                  # Linter/formatter config
+├── tsconfig.base.json          # Shared TypeScript config
+├── vendor/
+│   └── cityjson-specs/         # Git submodule (CityJSON spec repo)
+├── packages/
+│   ├── spec-converter/         # Bikeshed → Markdown converter
+│   └── mcp-server/             # MCP server implementation
+├── specs/                      # Generated specification files
+│   ├── index.json              # Chapter metadata index
+│   └── chapters/               # Individual chapter Markdown files
+└── scripts/
+    └── convert-spec.ts         # Conversion orchestration
+```
 
 ## Development Commands
 
-Since this is a new project, these commands will be established as development progresses:
-
 ```bash
-# Install dependencies
-npm install
+# Install dependencies (uses pnpm)
+pnpm install
 
-# Development with watch mode
-npm run dev
+# Build all packages
+pnpm build
 
-# Build the server
-npm run build
+# Build specific package
+pnpm --filter mcp-server build
+pnpm --filter spec-converter build
 
-# Run tests
-npm test
+# Convert specification (Bikeshed → Markdown)
+pnpm convert-spec
 
-# Type checking
-npm run type-check
+# Start MCP server (stdio mode)
+pnpm start:stdio
 
-# Lint code
-npm run lint
+# Start MCP server (HTTP mode)
+pnpm start:http
+
+# Lint and format
+pnpm lint
+pnpm lint:fix
+pnpm format
+
+# Development mode with watch
+pnpm dev
 ```
 
-## CityJSON Context
+## Package: spec-converter
 
-CityJSON is a format for encoding 3D city models based on:
+### Purpose
+Converts CityJSON Bikeshed specification into:
+- Individual chapter Markdown files (`specs/chapters/*.md`)
+- Chapter index metadata (`specs/index.json`)
 
-- Building on CityGML data model but using JSON instead of XML
-- Supporting various city object types: Building, Bridge, Road, WaterBody, etc.
-- Using compact geometry representations with vertex compression
-- Providing extension mechanisms for custom attributes
+### Conversion Pipeline
+```
+.bs file (submodule) → [uvx bikeshed] → .html → [Turndown] → .md chunks + index.json
+```
 
-### Important CityJSON Concepts
+### Key Modules
+- `index.ts`: CLI entry, orchestrates bikeshed execution
+- `convert.ts`: Main conversion logic
+- `html-chunker.ts`: Parse HTML, extract sections by headings
+- `markdown.ts`: Turndown wrapper with custom rules for Bikeshed elements
+- `types.ts`: Type definitions (Chapter, ChapterIndex)
 
-1. **City Objects**: The main semantic objects (Buildings, Roads, etc.)
-2. **Geometry Objects**: Different geometry types (Solid, MultiSurface, etc.)
-3. **Semantic Surfaces**: Typed surfaces within geometries (WallSurface, RoofSurface, etc.)
-4. **Extensions**: Mechanism for domain-specific additions to the spec
-5. **Metadata**: Dataset-level information about coordinate systems, sources, etc.
+### Dependencies
+- `turndown`: HTML → Markdown conversion
+- `jsdom`: HTML parsing
+- **External**: `uv` (for running `uvx bikeshed`)
 
-## MCP Server Design Principles
+## Package: mcp-server
 
-- **Tool-First Design**: Each CityJSON specification query should be a well-defined MCP tool
-- **Schema-Driven**: Use JSON Schema validation for both CityJSON data and MCP responses
-- **Documentation Integration**: Tools should return rich documentation alongside schema information
-- **Version Awareness**: Support multiple CityJSON specification versions (1.0, 1.1, 2.0)
+### Purpose
+MCP server that exposes CityJSON specification chapters through tools.
 
-## Expected MCP Tools
+### MCP Tools
 
-The server should expose tools like:
+#### `cityjson_read_spec_outline`
+Returns specification outline with all chapters and sections.
 
-- `read_spec_outline` - Returns the outline of the CityJSON specification (list of sections with their identifiers and titles)
-- `read_spec_section` - Returns a specific section of the CityJSON specification (section identifier)
-- `search_spec` - Search within CityJSON specification documentation
+**Input:**
+```typescript
+{
+  include_sections?: boolean  // Default: true
+}
+```
+
+**Output:**
+```json
+{
+  "version": "2.0.1",
+  "total_chapters": 12,
+  "chapters": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "order": 1,
+      "sections": ["overview", "design-goals", "file-extension"]
+    }
+  ]
+}
+```
+
+#### `cityjson_read_spec_chapter`
+Returns full Markdown content for a specific chapter.
+
+**Input:**
+```typescript
+{
+  chapter: string  // e.g., "metadata", "city-objects"
+}
+```
+
+**Output:**
+- Success: Full Markdown content
+- Error: List of valid chapter IDs
+
+### Key Modules
+- `index.ts`: Entry point, transport selection
+- `server.ts`: McpServer initialization, tool registration
+- `config.ts`: Configuration management (env vars, CLI args)
+- `tools/read-outline.ts`: Outline tool implementation
+- `tools/read-chapter.ts`: Chapter tool implementation
+- `services/spec-loader.ts`: Load/cache specification files
+- `services/chapter-index.ts`: Parse/query chapter index
+- `schemas/tool-schemas.ts`: Zod schemas for tool inputs
+
+### Transport Modes
+
+**stdio (Local - for Claude Desktop, Cursor)**
+```typescript
+const transport = new StdioServerTransport();
+await server.connect(transport);
+```
+
+**HTTP (Remote)**
+```typescript
+const transport = new StreamableHTTPServerTransport({...});
+await server.connect(transport);
+```
+
+### Configuration
+
+Environment variables (priority order):
+1. `CITYJSON_SPECS_PATH`: Path to specs directory
+2. `PORT`: HTTP server port (default: 3000)
+3. `TRANSPORT`: "stdio" | "http"
+
+## Coding Guidelines
+
+### TypeScript Standards
+- **No `any`**: Use `unknown` with type guards
+- **Explicit return types** on exported functions
+- **Strict mode enabled**: `noUncheckedIndexedAccess`, `noImplicitOverride`
+- **Prefer `interface` over `type`** for object shapes
+
+### Biome Configuration
+- **Linter**: `noExcessiveCognitiveComplexity`, `noNonNullAssertion`, `noExplicitAny`
+- **Formatter**: 2-space indent, 100 char line width
+
+### Import Organization
+```typescript
+// 1. Node built-ins
+import { readFile } from "node:fs/promises";
+
+// 2. External dependencies
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+
+// 3. Internal modules
+import { SpecLoader } from "./services/spec-loader.js";
+
+// 4. Type-only imports
+import type { Chapter } from "./types.js";
+```
+
+### File Naming
+- Source files: `kebab-case` (e.g., `spec-loader.ts`)
+- Test files: `*.test.ts` (e.g., `spec-loader.test.ts`)
+
+## Dependencies
+
+### Root Workspace
+- `@biomejs/biome`: Linter/formatter
+- `typescript`: ^5.6.0
+
+### spec-converter
+- `turndown`: HTML → Markdown
+- `jsdom`: HTML parsing
+- `vite`: Build tool
+
+### mcp-server
+- `@modelcontextprotocol/sdk`: ^1.25.0
+- `zod`: Schema validation
+- `express`: HTTP server (for HTTP transport)
+- `vite`: Build tool
+
+## Git Submodule
+
+The CityJSON specs repository is included as a submodule:
+
+```bash
+# Initial clone with submodules
+git clone --recurse-submodules <repo-url>
+
+# Update submodule to latest
+git submodule update --remote vendor/cityjson-specs
+```
+
+## Deployment
+
+### stdio Mode (Claude Desktop)
+```json
+{
+  "mcpServers": {
+    "cityjson-spec": {
+      "command": "node",
+      "args": ["/path/to/packages/mcp-server/dist/index.js"],
+      "env": {
+        "TRANSPORT": "stdio",
+        "CITYJSON_SPECS_PATH": "/path/to/specs"
+      }
+    }
+  }
+}
+```
+
+### HTTP Mode
+```bash
+export TRANSPORT=http
+export PORT=3000
+export CITYJSON_SPECS_PATH=/app/specs
+node packages/mcp-server/dist/index.js
+```
 
 ## Resources
 
-- CityJSON Specification: https://www.cityjson.org/specs/
+- CityJSON Specification: https://www.cityjson.org/specs/2.0.1/
 - MCP Documentation: https://modelcontextprotocol.io/
 - CityJSON GitHub: https://github.com/cityjson/specs
+- Bikeshed Documentation: https://speced.github.io/bikeshed/
+- Turndown: https://github.com/mixmark-io/turndown
