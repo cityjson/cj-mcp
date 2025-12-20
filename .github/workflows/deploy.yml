@@ -10,9 +10,9 @@ on:
 
 env:
   REGION: europe-west4
-  SERVICE_NAME: cityjson-spec-mcp
+  SERVICE_NAME: cj-mcp
   GAR_LOCATION: europe-west4
-  GAR_REPOSITORY: cityjson-spec-mcp
+  GAR_REPOSITORY: cj-mcp
 
 jobs:
   build-and-push:
