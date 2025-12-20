@@ -1,0 +1,39 @@
+{
+  "name": "cityjson-spec-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for querying and validating CityJSON specifications",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "cityjson-spec-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepare": "npm run build",
+    "test": "node --test",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "keywords": [
+    "mcp",
+    "cityjson",
+    "model-context-protocol",
+    "3d-city-models",
+    "schema",
+    "validation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

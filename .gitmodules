@@ -1,0 +1,3 @@
+[submodule "schemas/cityjson-specs"]
+	path = schemas/cityjson-specs
+	url = https://github.com/cityjson/specs.git
