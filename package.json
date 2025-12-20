@@ -1,36 +1,30 @@
 {
   "name": "cityjson-spec-mcp",
   "version": "0.1.0",
-  "description": "MCP server for querying and validating CityJSON specifications",
+  "private": true,
+  "description": "MCP server for querying CityJSON specification chapters",
   "type": "module",
-  "main": "dist/index.js",
-  "bin": {
-    "cityjson-spec-mcp": "dist/index.js"
-  },
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "prepare": "npm run build",
-    "test": "node --test",
-    "type-check": "tsc --noEmit",
-    "lint": "eslint src"
+    "build": "pnpm -r build",
+    "dev": "pnpm -r dev",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "convert-spec": "pnpm --filter @cityjson-spec-mcp/spec-converter run convert",
+    "start:stdio": "pnpm --filter @cityjson-spec-mcp/server run start:stdio",
+    "start:http": "pnpm --filter @cityjson-spec-mcp/server run start:http"
   },
   "keywords": [
     "mcp",
     "cityjson",
     "model-context-protocol",
     "3d-city-models",
-    "schema",
-    "validation"
+    "specification"
   ],
   "author": "",
   "license": "MIT",
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.4",
-    "zod": "^4.2.1"
-  },
   "devDependencies": {
-    "@types/node": "^22.10.2",
+    "@biomejs/biome": "^1.9.0",
     "typescript": "^5.7.2"
   },
   "engines": {

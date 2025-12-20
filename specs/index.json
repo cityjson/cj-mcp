@@ -1,0 +1,128 @@
+{
+  "version": "2.0.1",
+  "source": "https://www.cityjson.org/specs/2.0.1/",
+  "generated_at": "2025-12-20T12:19:52.522Z",
+  "chapters": [
+    {
+      "id": "profile-and-date",
+      "title": "Living Standard,\n    20 December 2025",
+      "path": "chapters/profile-and-date.md",
+      "order": 1,
+      "sections": []
+    },
+    {
+      "id": "cityjson-object",
+      "title": "1. CityJSON Object",
+      "path": "chapters/cityjson-object.md",
+      "order": 2,
+      "sections": []
+    },
+    {
+      "id": "the-different-city-objects",
+      "title": "2. The different City Objects",
+      "path": "chapters/the-different-city-objects.md",
+      "order": 3,
+      "sections": [
+        "2-1-attributes-for-all-city-objects",
+        "2-2-bridge",
+        "2-3-building",
+        "2-4-cityfurniture",
+        "2-5-cityobjectgroup",
+        "2-6-genericcityobject",
+        "2-7-landuse",
+        "2-8-otherconstruction",
+        "2-9-plantcover",
+        "2-10-solitaryvegetationobject",
+        "2-11-tinrelief",
+        "2-12-transportation",
+        "2-13-tunnel",
+        "2-14-waterbody"
+      ]
+    },
+    {
+      "id": "geometry-objects",
+      "title": "3. Geometry Objects",
+      "path": "chapters/geometry-objects.md",
+      "order": 4,
+      "sections": [
+        "3-1-coordinates-of-the-vertices",
+        "3-2-arrays-to-represent-boundaries",
+        "3-3-semantics-of-geometric-primitives",
+        "3-4-geometry-templates"
+      ]
+    },
+    {
+      "id": "transform-object",
+      "title": "4. Transform Object",
+      "path": "chapters/transform-object.md",
+      "order": 5,
+      "sections": []
+    },
+    {
+      "id": "metadata",
+      "title": "5. Metadata",
+      "path": "chapters/metadata.md",
+      "order": 6,
+      "sections": [
+        "5-1-geographicalextent-bbox",
+        "5-2-identifier",
+        "5-3-pointofcontact",
+        "5-4-referencedate",
+        "5-5-referencesystem-crs",
+        "5-6-title"
+      ]
+    },
+    {
+      "id": "appearance-object",
+      "title": "6. Appearance Object",
+      "path": "chapters/appearance-object.md",
+      "order": 7,
+      "sections": [
+        "6-1-geometry-object-having-material-s",
+        "6-2-geometry-object-having-texture-s",
+        "6-3-material-object",
+        "6-4-texture-object",
+        "6-5-vertices-texture-object"
+      ]
+    },
+    {
+      "id": "handling-large-files",
+      "title": "7. Handling large files",
+      "path": "chapters/handling-large-files.md",
+      "order": 8,
+      "sections": [
+        "7-1-decomposing-an-area-into-parts-tiles",
+        "7-2-text-sequences-and-streaming-with-cityjsonfeature"
+      ]
+    },
+    {
+      "id": "extensions",
+      "title": "8. Extensions",
+      "path": "chapters/extensions.md",
+      "order": 9,
+      "sections": [
+        "8-1-using-an-extension-in-a-cityjson-file",
+        "8-2-the-extension-file",
+        "8-3-case-1-adding-new-properties-at-the-root-of-a-document",
+        "8-4-case-2-defining-attributes-for-existing-city-objects",
+        "8-5-case-3-defining-a-new-semantic-object",
+        "8-6-case-4-creating-and-or-extending-new-city-objects",
+        "8-7-rules-to-follow-to-define-new-city-objects"
+      ]
+    },
+    {
+      "id": "cityjson-schemas",
+      "title": "9. CityJSON schemas",
+      "path": "chapters/cityjson-schemas.md",
+      "order": 10,
+      "sections": []
+    },
+    {
+      "id": "citygml-v30-implementation-details",
+      "title": "10. CityGML v3.0 implementation details",
+      "path": "chapters/citygml-v30-implementation-details.md",
+      "order": 11,
+      "sections": []
+    }
+  ]
+}

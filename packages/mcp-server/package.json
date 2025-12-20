@@ -1,0 +1,26 @@
+{
+  "name": "@cityjson-spec-mcp/server",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "cityjson-spec-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "start:stdio": "node dist/index.js",
+    "start:http": "TRANSPORT=http node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.25.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "vite": "^6.0.0",
+    "vite-node": "^2.0.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@cityjson-spec-mcp/spec-converter",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "convert-spec": "dist/index.js"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "convert": "node dist/index.js"
+  },
+  "dependencies": {
+    "turndown": "^7.2.0",
+    "jsdom": "^25.0.0"
+  },
+  "devDependencies": {
+    "@types/turndown": "^5.0.5",
+    "@types/jsdom": "^21.1.7",
+    "vite": "^6.0.0",
+    "vite-node": "^2.0.0"
+  }
+}
