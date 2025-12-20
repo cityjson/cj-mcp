@@ -12,16 +12,22 @@
     "format": "biome format --write .",
     "convert-spec": "pnpm --filter @cityjson-spec-mcp/spec-converter run convert",
     "start:stdio": "pnpm --filter @cityjson-spec-mcp/server run start:stdio",
-    "start:http": "pnpm --filter @cityjson-spec-mcp/server run start:http"
+    "start:http": "pnpm --filter @cityjson-spec-mcp/server run start:http",
+    "prepare": "husky"
   },
   "keywords": ["mcp", "cityjson", "model-context-protocol", "3d-city-models", "specification"],
   "author": "",
   "license": "MIT",
   "devDependencies": {
     "@biomejs/biome": "^1.9.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
     "typescript": "^5.7.2"
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json,md}": ["biome check --fix"]
   }
 }
