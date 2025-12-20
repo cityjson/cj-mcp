@@ -37,6 +37,15 @@ async function main(): Promise<void> {
       await transport.handleRequest(req, res, req.body);
     });
 
+    // Health check endpoint for Cloud Run
+    app.get("/", (_req, res) => {
+      res.status(200).json({ status: "ok", service: "cityjson-spec-mcp" });
+    });
+
+    app.get("/health", (_req, res) => {
+      res.status(200).json({ status: "ok" });
+    });
+
     app.listen(config.httpPort, () => {
       console.error(`CityJSON Spec MCP Server running on http://localhost:${config.httpPort}`);
       console.error(`Specs path: ${config.specsPath}`);
