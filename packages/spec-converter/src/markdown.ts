@@ -15,8 +15,7 @@ export function createTurndownService(): TurndownService {
     filter: (node) => {
       return (
         node.nodeName === "DIV" &&
-        (node.classList?.contains("note") ||
-          node.classList?.contains("advisement"))
+        (node.classList?.contains("note") || node.classList?.contains("advisement"))
       );
     },
     replacement: (content) => `> **Note:** ${content.trim()}\n\n`,
@@ -27,8 +26,7 @@ export function createTurndownService(): TurndownService {
     filter: (node) => {
       return node.nodeName === "DIV" && node.classList?.contains("example");
     },
-    replacement: (content) =>
-      `> **Example:**\n>\n> ${content.trim().replace(/\n/g, "\n> ")}\n\n`,
+    replacement: (content) => `> **Example:**\n>\n> ${content.trim().replace(/\n/g, "\n> ")}\n\n`,
   });
 
   // Custom rule for definition lists
@@ -55,9 +53,7 @@ export function createTurndownService(): TurndownService {
   turndown.addRule("codeBlockWithLang", {
     filter: (node) => {
       return (
-        node.nodeName === "PRE" &&
-        node.firstChild !== null &&
-        node.firstChild.nodeName === "CODE"
+        node.nodeName === "PRE" && node.firstChild !== null && node.firstChild.nodeName === "CODE"
       );
     },
     replacement: (_content, node) => {
@@ -73,9 +69,6 @@ export function createTurndownService(): TurndownService {
   return turndown;
 }
 
-export function convertHtmlToMarkdown(
-  turndown: TurndownService,
-  html: string
-): string {
+export function convertHtmlToMarkdown(turndown: TurndownService, html: string): string {
   return turndown.turndown(html);
 }

@@ -2,15 +2,15 @@
  * Implementation of cityjson_read_spec_chapter tool
  */
 
+import type { ReadChapterInput } from "../schemas/tool-schemas.js";
 import type { ChapterIndexService } from "../services/chapter-index.js";
 import type { SpecLoader } from "../services/spec-loader.js";
 import type { ToolResult } from "../types.js";
-import type { ReadChapterInput } from "../schemas/tool-schemas.js";
 
 export async function handleReadChapter(
   params: ReadChapterInput,
   specLoader: SpecLoader,
-  indexService: ChapterIndexService
+  indexService: ChapterIndexService,
 ): Promise<ToolResult> {
   try {
     const content = await specLoader.loadChapter(params.chapter);

@@ -2,13 +2,13 @@
  * Implementation of cityjson_read_spec_outline tool
  */
 
+import type { ReadOutlineInput } from "../schemas/tool-schemas.js";
 import type { ChapterIndexService } from "../services/chapter-index.js";
 import type { ToolResult } from "../types.js";
-import type { ReadOutlineInput } from "../schemas/tool-schemas.js";
 
 export async function handleReadOutline(
   params: ReadOutlineInput,
-  indexService: ChapterIndexService
+  indexService: ChapterIndexService,
 ): Promise<ToolResult> {
   try {
     const index = await indexService.loadIndex();

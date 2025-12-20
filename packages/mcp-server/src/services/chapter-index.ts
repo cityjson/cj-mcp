@@ -4,7 +4,7 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ChapterIndex, Chapter } from "../types.js";
+import type { Chapter, ChapterIndex } from "../types.js";
 
 export class ChapterIndexService {
   private index: ChapterIndex | null = null;

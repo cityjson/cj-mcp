@@ -18,9 +18,7 @@ export const ReadChapterInputSchema = z
     chapter: z
       .string()
       .min(1)
-      .describe(
-        "Chapter identifier (e.g., 'metadata', 'city-objects', 'geometry-objects')"
-      ),
+      .describe("Chapter identifier (e.g., 'metadata', 'city-objects', 'geometry-objects')"),
   })
   .strict();
 

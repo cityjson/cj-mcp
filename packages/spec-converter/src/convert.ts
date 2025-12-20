@@ -2,10 +2,10 @@
  * Main conversion orchestration
  */
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { join, dirname } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { chunkHtml } from "./html-chunker.js";
-import { createTurndownService, convertHtmlToMarkdown } from "./markdown.js";
+import { convertHtmlToMarkdown, createTurndownService } from "./markdown.js";
 import type { Chapter, ChapterIndex, ConversionConfig } from "./types.js";
 
 /**
@@ -62,7 +62,7 @@ export async function convert(config: ConversionConfig): Promise<ChapterIndex> {
   // Write index file
   const indexPath = join(config.outputDir, "index.json");
   await writeFile(indexPath, JSON.stringify(index, null, 2), "utf-8");
-  console.log(`Written: index.json`);
+  console.log("Written: index.json");
 
   return index;
 }

@@ -14,13 +14,7 @@
     "start:stdio": "pnpm --filter @cityjson-spec-mcp/server run start:stdio",
     "start:http": "pnpm --filter @cityjson-spec-mcp/server run start:http"
   },
-  "keywords": [
-    "mcp",
-    "cityjson",
-    "model-context-protocol",
-    "3d-city-models",
-    "specification"
-  ],
+  "keywords": ["mcp", "cityjson", "model-context-protocol", "3d-city-models", "specification"],
   "author": "",
   "license": "MIT",
   "devDependencies": {

@@ -15,7 +15,7 @@ async function main(): Promise<void> {
   if (config.transport === "stdio") {
     const transport = new StdioServerTransport();
     await server.connect(transport);
-    console.error(`CityJSON Spec MCP Server running on stdio`);
+    console.error("CityJSON Spec MCP Server running on stdio");
     console.error(`Specs path: ${config.specsPath}`);
   } else {
     // HTTP transport - dynamically import to avoid loading express in stdio mode
@@ -38,9 +38,7 @@ async function main(): Promise<void> {
     });
 
     app.listen(config.httpPort, () => {
-      console.error(
-        `CityJSON Spec MCP Server running on http://localhost:${config.httpPort}`
-      );
+      console.error(`CityJSON Spec MCP Server running on http://localhost:${config.httpPort}`);
       console.error(`Specs path: ${config.specsPath}`);
     });
   }

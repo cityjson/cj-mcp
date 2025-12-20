@@ -6,7 +6,7 @@
 
 import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { convert } from "./convert.js";
 import type { ConversionConfig } from "./types.js";
@@ -17,10 +17,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 function getProjectRoot(): string {
   // When running from dist/, go up to packages/spec-converter, then to project root
   let current = __dirname;
-  while (
-    current !== "/" &&
-    !existsSync(resolve(current, "pnpm-workspace.yaml"))
-  ) {
+  while (current !== "/" && !existsSync(resolve(current, "pnpm-workspace.yaml"))) {
     current = dirname(current);
   }
   return current;
@@ -52,7 +49,7 @@ async function main(): Promise<void> {
       {
         stdio: "inherit",
         cwd: projectRoot,
-      }
+      },
     );
   } catch (error) {
     console.error("Failed to run Bikeshed. Make sure 'uv' is installed:");
@@ -64,10 +61,8 @@ async function main(): Promise<void> {
   console.log("\nConverting HTML to Markdown...");
   const index = await convert(config);
 
-  console.log(`\nConversion complete!`);
-  console.log(
-    `Generated ${index.chapters.length} chapters in ${config.outputDir}`
-  );
+  console.log("\nConversion complete!");
+  console.log(`Generated ${index.chapters.length} chapters in ${config.outputDir}`);
 }
 
 main().catch((error) => {

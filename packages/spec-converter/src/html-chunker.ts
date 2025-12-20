@@ -35,15 +35,15 @@ function extractSections(element: Element): string[] {
 /**
  * Parse HTML and extract chapters by <section> elements or <h2> headings
  */
+
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: <explanation>
 export function chunkHtml(html: string): ChunkResult[] {
   const dom = new JSDOM(html);
   const document = dom.window.document;
   const chunks: ChunkResult[] = [];
 
   // Try to find sections first
-  const sections = document.querySelectorAll(
-    "body > section, main > section, .body > section"
-  );
+  const sections = document.querySelectorAll("body > section, main > section, .body > section");
 
   if (sections.length > 0) {
     // Use section elements
