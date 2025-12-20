@@ -29,7 +29,8 @@ cityjson-spec-mcp
 
 ## 🛠️ Installation
 
-### Cursor
+<details>
+<summary>Cursor</summary>
 
 Add to `~/.cursor/mcp.json`:
 
@@ -44,7 +45,10 @@ Add to `~/.cursor/mcp.json`:
 }
 ```
 
-### Claude Desktop
+</details>
+
+<details>
+<summary>Claude Desktop</summary>
 
 Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
 
@@ -59,7 +63,10 @@ Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_
 }
 ```
 
-### VS Code
+</details>
+
+<details>
+<summary>VS Code</summary>
 
 Add to your VS Code settings:
 
@@ -77,7 +84,10 @@ Add to your VS Code settings:
 }
 ```
 
-### Windsurf
+</details>
+
+<details>
+<summary>Windsurf</summary>
 
 Add to your Windsurf MCP config:
 
@@ -91,6 +101,8 @@ Add to your Windsurf MCP config:
   }
 }
 ```
+
+</details>
 
 ## 🔨 Available Tools
 
