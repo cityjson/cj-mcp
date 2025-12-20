@@ -11,6 +11,7 @@ This is an MCP (Model Context Protocol) server for CityJSON specifications. City
 ### MCP Server Structure
 
 This project implements a Model Context Protocol server that:
+
 - Exposes tools for querying CityJSON specifications
 - Provides schema validation capabilities
 - Allows lookups of CityJSON object types, attributes, and geometry types
@@ -50,6 +51,7 @@ npm run lint
 ## CityJSON Context
 
 CityJSON is a format for encoding 3D city models based on:
+
 - Building on CityGML data model but using JSON instead of XML
 - Supporting various city object types: Building, Bridge, Road, WaterBody, etc.
 - Using compact geometry representations with vertex compression
@@ -73,10 +75,9 @@ CityJSON is a format for encoding 3D city models based on:
 ## Expected MCP Tools
 
 The server should expose tools like:
-- `get_object_type` - Get specification for a CityJSON object type
-- `get_geometry_type` - Get geometry type specifications
-- `validate_cityjson` - Validate a CityJSON document against the schema
-- `list_extensions` - List available CityJSON extensions
+
+- `read_spec_outline` - Returns the outline of the CityJSON specification (list of sections with their identifiers and titles)
+- `read_spec_section` - Returns a specific section of the CityJSON specification (section identifier)
 - `search_spec` - Search within CityJSON specification documentation
 
 ## Resources
