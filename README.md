@@ -12,18 +12,24 @@ Connect directly to the hosted server - no installation required:
 https://your-cloud-run-url.run.app/mcp
 ```
 
+Alternatively, use the community-hosted instance (subject to availability and resource constraints):
+
+```
+https://cj-mcp-264879243442.europe-west4.run.app/mcp
+```
+
 ### Local Installation
 
 Run locally using npx:
 
 ```bash
-npx @cityjson-spec-mcp/server
+npx @cityjson/cj-mcp/server
 ```
 
 Or install globally:
 
 ```bash
-npm install -g @cityjson-spec-mcp/server
+npm install -g @cityjson/cj-mcp/server
 cityjson-spec-mcp
 ```
 
@@ -39,7 +45,7 @@ Add to `~/.cursor/mcp.json`:
   "mcpServers": {
     "cityjson-spec": {
       "command": "npx",
-      "args": ["-y", "@cityjson-spec-mcp/server"]
+      "args": ["-y", "@cityjson/cj-mcp/server"]
     }
   }
 }
@@ -57,7 +63,7 @@ Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_
   "mcpServers": {
     "cityjson-spec": {
       "command": "npx",
-      "args": ["-y", "@cityjson-spec-mcp/server"]
+      "args": ["-y", "@cityjson/cj-mcp/server"]
     }
   }
 }
@@ -77,7 +83,7 @@ Add to your VS Code settings:
       "cityjson-spec": {
         "type": "stdio",
         "command": "npx",
-        "args": ["-y", "@cityjson-spec-mcp/server"]
+        "args": ["-y", "@cityjson/cj-mcp/server"]
       }
     }
   }
@@ -96,7 +102,7 @@ Add to your Windsurf MCP config:
   "mcpServers": {
     "cityjson-spec": {
       "command": "npx",
-      "args": ["-y", "@cityjson-spec-mcp/server"]
+      "args": ["-y", "@cityjson/cj-mcp/server"]
     }
   }
 }
@@ -188,18 +194,6 @@ cityjson-spec-mcp/
 │   └── cityjson-specs/     # Git submodule (CityJSON spec repo)
 └── Dockerfile              # Container for Cloud Run deployment
 ```
-
-## 🚢 Deployment
-
-The project includes GitHub Actions for CI/CD:
-
-- **CI**: Runs linting and builds on every push/PR to `main`
-- **Deploy**: Automatically deploys to Cloud Run after successful CI
-
-### Required GitHub Secrets
-
-- `WIF_PROVIDER`: Workload Identity Federation provider
-- `PROJECT_ID`: Google Cloud project ID
 
 ## 📄 License
 

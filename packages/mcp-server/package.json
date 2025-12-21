@@ -1,5 +1,5 @@
 {
-  "name": "@cityjson-spec-mcp/server",
+  "name": "@cityjson/cj-mcp/server",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
