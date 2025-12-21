@@ -1,7 +1,7 @@
 {
   "name": "@cityjson/cj-mcp",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
   "description": "MCP server for querying CityJSON specification chapters",
   "type": "module",
   "scripts": {
