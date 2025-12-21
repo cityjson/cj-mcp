@@ -10,9 +10,9 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
-    "convert-spec": "pnpm --filter @cityjson/cj-mcp/spec-converter run convert",
-    "start:stdio": "pnpm --filter @cityjson/cj-mcp/server run start:stdio",
-    "start:http": "pnpm --filter @cityjson/cj-mcp/server run start:http",
+    "convert-spec": "pnpm --filter @cityjson/spec-converter run convert",
+    "start:stdio": "pnpm --filter @cityjson/cj-mcp run start:stdio",
+    "start:http": "pnpm --filter @cityjson/cj-mcp run start:http",
     "prepare": "husky"
   },
   "keywords": ["mcp", "cityjson", "model-context-protocol", "3d-city-models", "specification"],

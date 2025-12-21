@@ -1,10 +1,10 @@
 {
-  "name": "@cityjson/cj-mcp/server",
+  "name": "@cityjson/cj-mcp",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "cityjson-spec-mcp": "dist/index.js"
+    "cj-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "vite build",

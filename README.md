@@ -23,13 +23,13 @@ https://cj-mcp-264879243442.europe-west4.run.app/mcp
 Run locally using npx:
 
 ```bash
-npx @cityjson/cj-mcp/server
+npx @cityjson/cj-mcp
 ```
 
 Or install globally:
 
 ```bash
-npm install -g @cityjson/cj-mcp/server
+npm install -g @cityjson/cj-mcp
 cityjson-spec-mcp
 ```
 
@@ -45,7 +45,7 @@ Add to `~/.cursor/mcp.json`:
   "mcpServers": {
     "cityjson-spec": {
       "command": "npx",
-      "args": ["-y", "@cityjson/cj-mcp/server"]
+      "args": ["-y", "@cityjson/cj-mcp"]
     }
   }
 }
@@ -63,7 +63,7 @@ Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_
   "mcpServers": {
     "cityjson-spec": {
       "command": "npx",
-      "args": ["-y", "@cityjson/cj-mcp/server"]
+      "args": ["-y", "@cityjson/cj-mcp"]
     }
   }
 }
@@ -83,7 +83,7 @@ Add to your VS Code settings:
       "cityjson-spec": {
         "type": "stdio",
         "command": "npx",
-        "args": ["-y", "@cityjson/cj-mcp/server"]
+        "args": ["-y", "@cityjson/cj-mcp"]
       }
     }
   }
@@ -102,7 +102,7 @@ Add to your Windsurf MCP config:
   "mcpServers": {
     "cityjson-spec": {
       "command": "npx",
-      "args": ["-y", "@cityjson/cj-mcp/server"]
+      "args": ["-y", "@cityjson/cj-mcp"]
     }
   }
 }

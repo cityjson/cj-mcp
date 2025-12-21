@@ -1,5 +1,5 @@
 {
-  "name": "@cityjson/cj-mcp/spec-converter",
+  "name": "@cityjson/spec-converter",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
