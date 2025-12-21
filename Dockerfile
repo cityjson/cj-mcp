@@ -23,15 +23,27 @@ COPY packages/mcp-server/ ./packages/mcp-server/
 # Build all packages
 RUN pnpm build
 
+# Prune dev dependencies and prepare for production
+RUN pnpm prune --prod
+
 # Runtime stage
 FROM node:24-alpine AS runtime
 
 WORKDIR /app
 
-# Copy built files and specs
-COPY --from=builder /app/packages/mcp-server/dist ./packages/mcp-server/dist
+# Copy package files for module resolution
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/pnpm-workspace.yaml ./
 COPY --from=builder /app/packages/mcp-server/package.json ./packages/mcp-server/
+
+# Copy node_modules (production only)
 COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages/mcp-server/node_modules ./packages/mcp-server/node_modules
+
+# Copy built files
+COPY --from=builder /app/packages/mcp-server/dist ./packages/mcp-server/dist
+
+# Copy specs
 COPY specs ./specs
 
 # Set environment variables
