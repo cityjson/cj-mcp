@@ -9,6 +9,7 @@ import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { convert } from "./convert.js";
+import { findWorkspaceRoot } from "./workspace.js";
 import type { ConversionConfig } from "./types.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -16,11 +17,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 // Resolve paths relative to project root (two levels up from dist)
 function getProjectRoot(): string {
   // When running from dist/, go up to packages/spec-converter, then to project root
-  let current = __dirname;
-  while (current !== "/" && !existsSync(resolve(current, "pnpm-workspace.yaml"))) {
-    current = dirname(current);
-  }
-  return current;
+  return findWorkspaceRoot(__dirname);
 }
 
 async function main(): Promise<void> {

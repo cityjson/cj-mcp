@@ -16,6 +16,28 @@ export interface ServerConfig {
 }
 
 /**
+ * Walk up from a directory looking for the pnpm workspace root.
+ * Stops at the filesystem root on every platform, including Windows drive roots
+ * where path.dirname("C:\\") returns the same path again.
+ */
+export function findWorkspaceRoot(
+  startDir: string,
+  dirnameFn: (dir: string) => string = dirname,
+  exists: (path: string) => boolean = existsSync,
+  resolveFn: (...paths: string[]) => string = resolve,
+): string {
+  let current = startDir;
+  while (!exists(resolveFn(current, "pnpm-workspace.yaml"))) {
+    const parent = dirnameFn(current);
+    if (parent === current) {
+      break;
+    }
+    current = parent;
+  }
+  return current;
+}
+
+/**
  * Find specs directory by checking multiple locations:
  * 1. Environment variable CITYJSON_SPECS_PATH
  * 2. Relative to package (for npm install): <package>/specs
@@ -36,15 +58,10 @@ function findSpecsPath(packageDir: string): string {
   }
 
   // Check relative to workspace root (development case)
-  let current = packageDir;
-  while (current !== "/" && !existsSync(resolve(current, "pnpm-workspace.yaml"))) {
-    current = dirname(current);
-  }
-  if (current !== "/") {
-    const workspaceSpecsPath = join(current, "specs");
-    if (existsSync(workspaceSpecsPath)) {
-      return workspaceSpecsPath;
-    }
+  const workspaceRoot = findWorkspaceRoot(packageDir);
+  const workspaceSpecsPath = join(workspaceRoot, "specs");
+  if (existsSync(workspaceSpecsPath)) {
+    return workspaceSpecsPath;
   }
 
   // Fallback to package relative path
